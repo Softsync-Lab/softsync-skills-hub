@@ -20,7 +20,7 @@ export const LANDING_CSS = `
 .fcard{background:#fff;border:1px solid #e7e2da;border-radius:16px;overflow:hidden}
 .fcard img{display:block;width:100%;height:170px;object-fit:cover;max-width:none!important}
 .fcard h3{margin:16px 18px 6px;font-size:20px}.fcard p{margin:0 18px 18px;color:#57534e}.fcard figure{margin:0}.fcard figcaption{display:none}
-.band-video{text-align:center}.band-video .embed{margin:18px auto 0;border-radius:14px;overflow:hidden}.band-video iframe{width:100%;height:100%;border:0}
+.band-video{text-align:center}.band-video .embed{margin:18px auto 0;border-radius:14px;overflow:hidden}.band-video iframe{width:100%;height:100%;border:0}.band-video video{display:block;width:100%}
 .band-call{text-align:center;background:#f7f2ea;border-radius:20px;margin:40px 0}
 .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .actions a{background:#44403c;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600}
@@ -53,7 +53,7 @@ export function landingHome({ actions = [], latest, pageOf } = {}) {
         continue;
       }
       const lower = section.title.toLowerCase();
-      const kind = index === 0 ? 'hero' : /youtube|vimeo|loom/.test(section.body) ? 'video' : lower.includes('call') ? 'call' : 'text';
+      const kind = index === 0 ? 'hero' : /youtube|vimeo|loom|\.(mp4|webm|mov)\b/i.test(section.body) ? 'video' : lower.includes('call') ? 'call' : 'text';
       const buttons = kind === 'call' && now(actions).length
         ? `<div class="actions">${now(actions).map((a) => `<a${a.ghost ? ' class="ghost"' : ''} href="${esc(a.href)}">${esc(a.label)}</a>`).join('')}</div>`
         : '';
