@@ -7,7 +7,7 @@ description: "Use the workspace as the content system of a website: read publish
 
 # Website content
 
-The CMS template keeps a site's articles (`posts`) and their sections (`post_sections`) as ordinary tables. A site shows the rows whose `status` is `published`.
+The CMS template keeps a site's articles (`posts`), and their sections (`post_sections`) as ordinary tables. A site shows the rows whose `status` is `published`.
 
 ## Do this
 1. Call `describe_workspace_schema` to see the tables and fields the workspace really has, including any extra content tables.

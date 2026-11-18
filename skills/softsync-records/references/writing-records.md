@@ -52,7 +52,7 @@ Before executing writes, verify that the requested operation is supported by ava
    - If exact recordId is known, do not perform name-based deduplication first.
 
 3. **Enrich When Strong External Identity Exists**
-    - If a website/domain, work email, LinkedIn URL or Norwegian org number is provided or on the record, call `enrich` first. It matches the CRM record itself and saves deterministically: `save:"fill"` fills only empty fields; `save:"overwrite"` with `overwriteFields` only after the user confirmed the `diff`. Reuse the preview's `lookupId` when saving. Do not re-map its fields by hand with `update_record`.
+    - If a website/domain, work email, LinkedIn URL or Norwegian org number is provided or on the record, call `enrich` first. It matches the CRM record itself and saves deterministically: `save:"fill"` fills only empty fields; `save:"overwrite"` with `overwriteFields` only after the user confirmed the `diff`. Reuse the preview's `lookupId` when saving. Do not re-map its fields by hand with `update_record`; do use `update_record` afterwards for facts `fill` does not write, such as a field with its own AI prompt.
    - Use enrichment as structured input, not as a final narrative blob.
      - Do not generate LinkedIn URLs. Use only values present in input/context.
    - Do not overwrite explicit user-provided values unless enrichment provides clearly newer/correct data.
@@ -223,7 +223,7 @@ Why this is bad:
 **GOOD A (HYBRID: existing target + missing related entity)**
 ```text
 1) search_records/semantic_search_records for the target person
-2) enrich using an available LinkedIn profile URL
+2) enrich using an available LinkedIn profile URL plus the person's company website or work email
 3) resolve related entity from current active experience:
    - search target relation table by dedup key
    - if missing, create minimal related record with record_creation

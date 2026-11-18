@@ -2,7 +2,7 @@
 
 ## Visibility Constraint
 
-Message tools only return messages linked to at least one record or workspace user. Unlinked mailbox content is invisible. Mention this when a targeted lookup returns nothing.
+Message tools only return messages linked to at least one record or workspace user; from a teammate's personal mailbox, only those linked to a record. Unlinked mailbox content is invisible. Mention this when a targeted lookup returns nothing.
 
 ## Evidence Composition
 
@@ -47,7 +47,7 @@ This tool is ONLY for open-ended topical retrieval that is not scoped to a speci
 
 ## Tool Reference
 
-**`query_messages`**: `recordIds`, `memberIds`, `integrationTypes`, `recordLinkKinds`, `memberLinkKinds`, `before`/`after`, `searchText`, `sortByTime`, `limit`. Always provide `sortByTime`.
+**`query_messages`**: `recordIds`, `memberIds`, `integrationTypes`, `recordLinkKinds`, `memberLinkKinds`, `before`/`after`, `searchText`, `direction`, `excludeBulk`, `onePerConversation`, `sentToMailbox`, `fromOutsideTeam`, `sortByTime`, `limit`. Always provide `sortByTime`. For conversations still waiting on a reply, combine `onePerConversation: true` with `direction: "inbound"`, `excludeBulk: true`, `sentToMailbox: true` and `fromOutsideTeam: true`, so a Bcc copy or a teammate's email is never taken for someone waiting.
 
 **`get_message_statistics`**: volume/count questions ("how many meetings with X?").
 
@@ -55,5 +55,5 @@ This tool is ONLY for open-ended topical retrieval that is not scoped to a speci
 
 ## Best Practices
 
-- Infer date ranges and convert to ISO timestamps for `before`/`after`.
+- Infer date ranges and convert to ISO timestamps for `before`/`after`, or write a distance from now such as `-P3D` (3 days ago).
 - `memberIds` = workspace users. `recordIds` = table records.

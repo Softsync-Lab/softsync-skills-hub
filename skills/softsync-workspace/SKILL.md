@@ -8,13 +8,19 @@ description: "Run the workspace itself: who is in it and what they may do, its n
 # Workspace
 
 ## People
-- `list_workspace_members`: everyone with their role — Admin, Editor or Viewer.
+- `workspace` with action `members`: everyone with their role — Admin, Editor or Viewer.
 - `manage_workspace` with action `add_member`: invite by email. They get an invitation and a seat is used.
 - Action `update_member_role`: change what someone may do. The last admin cannot step down.
 - Action `remove_member`: take someone out of the workspace and all its groups. Their records stay. Admins can remove anyone; others only themselves.
 
 ## Settings
 `manage_workspace` with action `update`: the name, country, currency or language. Send only what changes.
+
+## Other organizations you run
+- `workspace` with action `list`: the organizations you belong to; action `managed`: the ones this organization manages.
+- `manage_workspace` with action `create`: a new organization, from a template or with another organization's setup copied in. You become its admin.
+- Action `add_managed` or `remove_managed`: start or stop managing another organization you are an admin of.
+- `workspace` with action `copy_preview`, then `manage_workspace` with action `copy`: copy setup (objects, groups and their views, forms, templates, automations) into another organization you run. Only what is missing is added and records are never copied. Show the preview first.
 
 ## Add-ons
 1. `add_ons` with action `list`: the ready-made add-ons, what each adds, and whether it is installed or has an update.

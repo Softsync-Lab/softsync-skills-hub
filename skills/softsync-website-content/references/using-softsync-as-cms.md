@@ -33,6 +33,17 @@ Body text is standard Markdown: `##` and `###` headings (never `#` in a post, wh
 - Size and place a picture with curly braces after it: `{width=600}` (pixels), `{width=50%}`, `{height=300}`, `{align=left}`, `{align=center}` or `{align=right}`. Together: `![A cat](https://…/cat.png){width=50% align=center}`.
 - Video: put a YouTube, Vimeo or Loom link, or the address of an uploaded `.mp4` / `.webm` file, on a line of its own. To size it or give it a title, write it like a picture: `![How to book a visit](https://youtu.be/ID){width=640 align=center}`.
 - Only those video sites can be shown. Raw HTML, `<iframe>` and scripts in the text are shown as plain text on purpose; do not write them.
+- **Show pictures on the site yourself.** A plain Markdown renderer prints the curly braces as text and ignores the size. After escaping the text, turn each picture into an `<img>` and read the braces; this is all it takes:
+```js
+function pictures(text) {
+  return text.replace(/!\[([^\]]*)\]\(([^)\s]+)\)(?:\{([^}]*)\})?/g, (_, alt, src, attrs = "") => {
+    const size = Object.fromEntries(attrs.split(" ").map((pair) => pair.split("=")));
+    const px = (value) => (value ? (value.endsWith("%") ? value : value + "px") : "auto");
+    return '<img src="' + src + '" alt="' + alt + '" style="width:' + px(size.width) + ';height:' + px(size.height) + ';max-width:100%;object-fit:cover">';
+  });
+}
+```
+  Use the same for `align` (left, center, right) if the site needs it. A site with its own Markdown library can instead add this as a rule for images.
 - On the website, show this text with the renderer the site already has for it (the example sites share one `markdown` file that understands all of the above). Do not render it with a library that lets raw HTML through unchecked.
 
 ## What good content looks like
@@ -52,7 +63,7 @@ The team edits with the website shown beside the editor: they click any text or 
 - Add `<script src="https://<the app address>/preview.js" async></script>` to the site's shared layout, just before the closing `</body>` tag, so it is on every page. It does nothing for visitors; it only wakes up inside the app's preview.
 - Do not add attributes or ids to elements for this; the app finds the record from the text on the page. Just render the content as it comes.
 - In development and preview deployments, remember answers for at most 10 seconds and show drafts, so a saved change is on the page after a reload. Keep the longer cache for the live site.
-- Tell the team the address of the running site (for example the preview or development address) and that they paste it into **Live preview** on the Website content card in Templates.
+- Tell the team the address of the running site (for example the preview or development address) and that they open **Live preview** in the app (from the Website content card in Features, or the sidebar). If the workspace was set up from this website's address, it is already filled in; otherwise they paste it there.
 
 ## Before you finish
 Read one published page back through the site, check that its pictures and video show and that a draft does not, and tell the team what you added or changed and where to look for it in the app.

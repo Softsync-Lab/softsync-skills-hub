@@ -22,6 +22,8 @@ Workflows published as API endpoints, identified by a slug.
 ## Past runs
 - `workflows` with action `runs`: what ran in the workspace and how each went, newest first.
 - `manage_workflows` with action `cancel_runs`: stop runs that are still going or waiting, with anything they started. A stopped run cannot be resumed.
+- `manage_workflows` with action `pause_runs`: hold runs that are still going, with anything they started. Nothing more is sent until a person resumes them in the app; replies that come in meanwhile are kept.
+- `workflows` with action `stats` and a workflowName: how its runs are going, step by step (how many reached each step, are on it now, or ended there and why). For a sequence it also counts, per stage, who opened, clicked, replied or booked.
 
 ## Rules
 - Only pass input the workflow declares. Ask the user for anything missing.

@@ -27,10 +27,12 @@ These fields are always available for filtering and sorting on every table:
 | `__system_created_at` | datetime | Record creation timestamp |
 | `__system_updated_at` | datetime | Last modification timestamp |
 | `__system_created_by` | user ID | The user who created the record |
-| `__system_last_interaction_at` | datetime | Last email/calendar interaction linked to this record |
+| `__system_last_interaction_at` | datetime | Last contact either way (email, text or meeting) linked to this record |
+| `__system_last_sent_at` | datetime | When we last wrote to them, on any channel |
+| `__system_last_received_at` | datetime | When they last wrote to us, on any channel |
 
 ### System field operators
-- `__system_created_at`, `__system_updated_at`, `__system_last_interaction_at`: support `eq`, `ne`, `gt`, `gte`, `lt`, `lte`, `is_empty`, `is_not_empty`
+- `__system_created_at`, `__system_updated_at`, `__system_last_interaction_at`, `__system_last_sent_at`, `__system_last_received_at`: support `eq`, `ne`, `gt`, `gte`, `lt`, `lte`, `is_empty`, `is_not_empty`
 - `__system_created_by`: supports `eq`, `ne`, `is_empty`, `is_not_empty`
 
 ### System field examples
@@ -59,6 +61,35 @@ These fields are always available for filtering and sorting on every table:
   "fieldFilters": [{ "field": "__system_last_interaction_at", "operator": "lt", "value": "2026-04-01" }]
 }
 ```
+
+**Filter records with no interaction in the last 14 days** (a distance from now, so it stays right when saved or run later)
+```json
+{
+  "table": "deals",
+  "fieldFilters": [{ "field": "__system_last_interaction_at", "operator": "lt", "value": "-P14D" }]
+}
+```
+
+**Filter people we haven't written to in 7 days** (their writing to us doesn't count; a blank means we never wrote)
+```json
+{
+  "table": "contacts",
+  "fieldFilters": [
+    { "field": "__system_last_sent_at", "operator": "lt", "value": "-P7D", "condition": "or", "orGroup": "not_written" },
+    { "field": "__system_last_sent_at", "operator": "is_empty", "condition": "or", "orGroup": "not_written" }
+  ]
+}
+```
+
+**Filter people who wrote to us and are waiting on our answer**
+```json
+{
+  "table": "contacts",
+  "sort": { "field": "__system_last_received_at", "direction": "desc" },
+  "fieldFilters": [{ "field": "__system_last_received_at", "operator": "gt", "value": "-P14D" }]
+}
+```
+Compare with `lastSentAt` on each returned record: waiting when `lastReceivedAt` is later.
 
 **Sort by creation date**
 ```json

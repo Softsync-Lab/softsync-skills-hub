@@ -19,7 +19,8 @@ Each customer conversation in a shared mailbox is a normal task record in the gr
 ## Common requests
 - **Unassigned**: `search_records` on tasks in the mailbox's group where `owner` is empty and `status` is neither `completed` nor `cancelled`. The inbox's Unassigned view also lists conversations that have no task yet, such as mail from before tasks were set up; those only show up in `query_messages`.
 - **Mine**: the same, with `owner` equal to `@me` (the person asking).
-- **Give it to someone**: `update_record` the task's `owner`. **Done**: set `status` to `completed`. **Open again**: set it to `not_started`.
+- **Give it to someone**: `update_record` the task's `owner`.
+- **Close a conversation** (done) or **open it again**: `manage_inbox` with action `close` and `done` true or false. It works with or without a task: one with no task gets one, already done.
 - **Read the emails**: `query_messages` for the mailbox and time window, then `get_message_by_id` for the full text. A task's `email_thread` names the mailbox and the conversation's first email.
 - **A conversation with no task** (older mail, or one nobody made a task for): build its `email_thread` from the email, check with `search_records` that no task has it, then `record_creation` a task in the mailbox's group with the subject as `title` and that `email_thread`. A task you create is yours; clear `owner` with `update_record` if it should wait for the team.
 
@@ -32,6 +33,8 @@ Each customer conversation in a shared mailbox is a normal task record in the gr
 - `inbox` with action `mailboxes`: the shared inboxes you can work, with unread, waiting and yours counts.
 - `inbox` with action `list` for one inbox's conversations, newest first, then action `get` for the whole thread.
 - `manage_inbox` with action `mark`: read or unread, for you only.
+- `manage_inbox` with action `close`: done, or open again — for the whole team. To close many ("close everything that's just notifications"), list them, show which ones, and wait for a yes.
 - `manage_inbox` with action `reply`: answer as the shared mailbox in the same thread — an email for email, a text for texts. Pass a client reference of your own so a retry never sends twice.
+- `compose_inbox_mailbox`: start a new email from a shared email inbox, outside any existing conversation. To answer someone who already wrote, reply to their conversation instead.
 - `inbox` with action `channels`: which kinds of messages the workspace keeps and the connections texts can go out through.
 - A reply reaches the customer and cannot be recalled. Show the text and wait for a clear yes.

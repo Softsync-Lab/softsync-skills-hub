@@ -27,7 +27,7 @@ A group is a named area of the workspace, listed in the sidebar, holding records
 
 ## Report dashboards
 - A group's reports are dashboards of charts the whole group sees. `list_dashboards` shows them and each chart's position.
-- `manage_dashboards` with action `create`, `update` (rename) or `delete` changes a dashboard; `add_chart`, `update_chart` or `remove_chart` changes one chart, by its position. Group editors may change charts; renaming or deleting a dashboard needs a group owner or admin.
+- `manage_dashboards` with action `create`, `update` (rename) or `delete` changes a dashboard; `add_chart`, `update_chart` or `remove_chart` changes one chart, by its position. Action `update_style` changes colours, fonts and numbers for one chart or the whole report; action `update_layout` moves or resizes one chart. Both apply for everyone who sees the report. Group editors may change charts; renaming or deleting a dashboard needs a group owner or admin.
 - A chart takes the same definition as `generate_analytics`, forecasts and past snapshots included. Try it there first; a chart that cannot be drawn is refused with the reason.
 
 ## Rules
