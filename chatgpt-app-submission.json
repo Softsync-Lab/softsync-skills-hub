@@ -1,0 +1,990 @@
+{
+  "$schema": "https://developers.openai.com/apps-sdk/schemas/chatgpt-app-submission.v1.json",
+  "schema_version": 1,
+  "tools": {
+    "add_leads": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace: Add new companies matching a lead search (the same `filters` as find_leads) to the CRM, up to `limit` (max 100). ChatGPT asks the user before it runs.",
+        "open_world_justification": "Reaches people or services outside the user's workspace: Add new companies matching a lead search (the same `filters` as find_leads) to the CRM, up to `limit` (max 100). It uses data from, or shares data with, a service or person outside the user's workspace.",
+        "destructive_justification": "Only adds new data or makes small edits that the user can change back. It never deletes or overwrites existing data."
+      }
+    },
+    "add_ons": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: \"list\" (List the ready-made add-ons the workspace can install (e.g.); \"preview\" (See what installing an add-on would add to this workspace — new objects, fields, groups and views — without changing anything.) It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "calendar_events": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: \"list\" (List calendar events synced from connected Google and Outlook calendars — by date, by company or contact, or by words in them.); \"calendars\" (List the calendars on one of your connected mailboxes, so you can pick which one an event goes in.) It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "check_duplicate_records": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: Find groups of records in a table that look like duplicates of each other, so they can be reviewed before merging. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "close_inbox_conversation": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace: Close a team-inbox conversation (done) or open it again, for the whole team — the inbox's Done and Reopen. ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Only adds new data or makes small edits that the user can change back. It never deletes or overwrites existing data."
+      }
+    },
+    "compose_inbox_mailbox": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace: Start a new email, outside any existing conversation: from a shared email inbox (support@…), or from your own mailbox (its integrationId from list_mailboxes), which sends it as you. ChatGPT asks the user before it runs.",
+        "open_world_justification": "Reaches people or services outside the user's workspace: Start a new email, outside any existing conversation: from a shared email inbox (support@…), or from your own mailbox (its integrationId from list_mailboxes), which sends it as you. It uses data from, or shares data with, a service or person outside the user's workspace.",
+        "destructive_justification": "Only adds new data or makes small edits that the user can change back. It never deletes or overwrites existing data."
+      }
+    },
+    "connections": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: \"check\" (Ask the app again whether your waiting connection has been approved, and return whether it works now.); \"access\" (See who can use a connection: only the person who connected it, selected teammates, or the whole workspace — and whether you may change it.); \"progress\" (See the setup steps for connecting an app, and for one of your own connections how far setup got, which step is next, and the web addresses the app sends updates to.); \"disconnect_impact\" (Before disconnecting one of your connections, see which workflows would stop working, how many are switched on now, and what was bought for it (its paid add-on, its own address) that is given up for good.); \"list\" (List the connected apps and accounts you can use (your own, ones teammates opened to you, and ones for the whole workspace), each with whether it works yet (active, pending = waiting for an approval, incomplete = setup left part-way), who can use it, and setup steps still to do.); \"actions\" (List what you can do in connected apps — e.g.); \"read_action\" (Look something up in a connected app (an action from list_connector_actions with write: false), e.g.) It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "create_promo_code": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace: Create a platform promo code giving a free trial (`trialDays`), a percentage discount (`percentOff` + `periods`) and/or credits (`credits`). ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Only adds new data or makes small edits that the user can change back. It never deletes or overwrites existing data."
+      }
+    },
+    "delete_table": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace: Delete an empty table from the workspace. ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: Delete an empty table from the workspace. ChatGPT asks the user to confirm first."
+      }
+    },
+    "describe_workspace_schema": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: Describe tables, fields, groups, and members in the workspace. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "document_templates": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: \"get\" (Read one document template: its layout, paper and file name.); \"list\" (List the document templates (invoices, certificates, contracts…) that can be made into a PDF from a record.); \"preview\" (See how a document looks for a record before making it: a saved template, or a layout not saved yet.) It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "email_templates": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: \"get\" (Read one email template, including its subject and body, so you can quote or adapt it.); \"variables\" (List the {{placeholders}} a template aimed at this table can use, so a draft only references fields that exist.); \"list\" (List the reusable email templates in this workspace, with the object each one is aimed at.) It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "enrich": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace: Look up a company or person from a website/domain, work email, LinkedIn URL or Norwegian org number. ChatGPT asks the user before it runs.",
+        "open_world_justification": "Reaches people or services outside the user's workspace: Look up a company or person from a website/domain, work email, LinkedIn URL or Norwegian org number. It uses data from, or shares data with, a service or person outside the user's workspace.",
+        "destructive_justification": "Only adds new data or makes small edits that the user can change back. It never deletes or overwrites existing data."
+      }
+    },
+    "find_leads": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace: Find new companies to sell to: by country (ISO codes), employee band, revenue band, company type or category, keywords, technologies, funding round, founding year, a plain-language `describe`, or `like` (websites of companies to find look-alikes of). ChatGPT asks the user before it runs.",
+        "open_world_justification": "Reaches people or services outside the user's workspace: Find new companies to sell to: by country (ISO codes), employee band, revenue band, company type or category, keywords, technologies, funding round, founding year, a plain-language `describe`, or `like` (websites of companies to find look-alikes of). It uses data from, or shares data with, a service or person outside the user's workspace.",
+        "destructive_justification": "Only adds new data or makes small edits that the user can change back. It never deletes or overwrites existing data."
+      }
+    },
+    "find_lookalike_companies": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace: Find up to 10 new companies like CRM records (`recordIds`: companies, contacts, or a deal linked to a company) or `websites`, and add them to the CRM. ChatGPT asks the user before it runs.",
+        "open_world_justification": "Reaches people or services outside the user's workspace: Find up to 10 new companies like CRM records (`recordIds`: companies, contacts, or a deal linked to a company) or `websites`, and add them to the CRM. It uses data from, or shares data with, a service or person outside the user's workspace.",
+        "destructive_justification": "Only adds new data or makes small edits that the user can change back. It never deletes or overwrites existing data."
+      }
+    },
+    "find_matching_record_ids": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: Resolve every record id matching a table and group scope — the \"select all\" behind a bulk change. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "forms": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: \"get\" (Read one form: its public link, the fields it asks for, and what happens after someone answers.); \"list\" (List the forms in this workspace with their public links, the table answers are saved to, and whether they accept answers.) It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "generate_analytics": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: Build one or more charts over a table — counts, sums, averages, min/max/median or distinct counts, optionally grouped by a field. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "get_email_campaign": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: Check whether a send has finished, and how many recipients it covered. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "get_field_counter": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: See which number the next new record gets in a numbered field (e.g. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "get_mcp_skills": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only returns the built-in instructions for using the other tools. It reads no workspace data and changes nothing.",
+        "open_world_justification": "Returns fixed instruction text that ships with the app. It does not contact any outside site or person.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "get_message_by_id": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: Get one message by ID. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "get_message_statistics": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: Count messages linked to a record or user. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "get_record_activity": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: Read the history of a record — what changed, when, and who changed it. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "get_record_by_id": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: Get one record by ID and return simplified field data, linked records, and user assignments. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "get_record_moves": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: For each status field with a move rule: the statuses you may move this record to now, and whether the move needs a comment. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "get_related_record_ids": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: Find the records linked to this one through relation fields — the contacts at a company, the deals for a contact. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "get_timer": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: See your running timer (what it runs on and since when), and whether a record can have one. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "groups": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: \"get\" (Get one group with its details and views.); \"members\" (List who belongs to a group and what each person can do there.) It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "inbox": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: \"get\" (Read a whole team-inbox conversation, oldest message first.); \"list\" (List conversations in one shared inbox, newest first: subject, who wrote last, a snippet, and whether you have read it.); \"mailboxes\" (List the shared team inboxes (support@, sales texts…) you can work, with how many conversations are unread, waiting for someone, and yours.); \"channels\" (List the kinds of messages the workspace keeps (email, text…), where each one shows, and the connections you can send texts through.) It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "list_agent_outcomes": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: List the messages one of your agents sent that you approved, newest first: who each went to (as a record), what it was about, whether it was opened or answered, and whether it worked. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "list_dashboards": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: List a group's report dashboards and the charts on each, with their positions. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "list_mailboxes": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: List the connected Gmail and Outlook mailboxes this workspace can send from. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "list_promo_codes": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: List platform promo codes, newest first, with their status, benefit and validity window. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "list_reminders": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: List the reminders you can see, newest first — both one-time and repeating. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "list_runnable_workflows": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: List the workspace's manual workflows — automations people start by hand in the app — with the input each one needs. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "manage_add_ons": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"install\" (Install an add-on, or update it to its newest version, for the whole workspace.); \"uninstall\" (Remove an add-on from view for the whole workspace: its groups are hidden from everyone.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: \"uninstall\" (Remove an add-on from view for the whole workspace: its groups are hidden from everyone.) ChatGPT asks the user to confirm first."
+      }
+    },
+    "manage_calendar_events": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"cancel\" (Cancel an event in your own calendar.); \"create\" (Put an event in your own Google or Outlook calendar.); \"update\" (Change an event in your own calendar: time, title, place or who is invited.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Reaches people or services outside the user's workspace: \"cancel\" (Cancel an event in your own calendar.); \"create\" (Put an event in your own Google or Outlook calendar.); \"update\" (Change an event in your own calendar: time, title, place or who is invited.) It uses data from, or shares data with, a service or person outside the user's workspace.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: \"cancel\" (Cancel an event in your own calendar.) ChatGPT asks the user to confirm first."
+      }
+    },
+    "manage_connections": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"disconnect\" (Disconnect one of your connections for good.); \"run_action\" (Run one action in a connected app (from list_connector_actions), e.g.); \"set_access\" (Choose who can use one of your connections — to read what it brings in, send from it and run workflows with it.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Reaches people or services outside the user's workspace: \"run_action\" (Run one action in a connected app (from list_connector_actions), e.g.) It uses data from, or shares data with, a service or person outside the user's workspace.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: \"disconnect\" (Disconnect one of your connections for good.) ChatGPT asks the user to confirm first."
+      }
+    },
+    "manage_dashboards": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"add_chart\" (Save a chart on a report dashboard, at the end; the whole workspace sees it.); \"create\" (Create an empty report dashboard shown on a group; the whole workspace sees it.); \"delete\" (Delete a report dashboard and every chart on it, for the whole workspace.); \"remove_chart\" (Remove one chart from a report dashboard, for the whole workspace.); \"update\" (Rename a report dashboard.); \"update_chart\" (Change one chart on a report dashboard.); \"update_layout\" (Move or resize one chart on a report, for the whole workspace.); \"update_style\" (Change how a report looks, for the whole workspace: colours, card, fonts, numbers, axes, marks.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: \"delete\" (Delete a report dashboard and every chart on it, for the whole workspace.); \"remove_chart\" (Remove one chart from a report dashboard, for the whole workspace.) ChatGPT asks the user to confirm first."
+      }
+    },
+    "manage_document_templates": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"create\" (Design a document template (invoice, certificate, contract…) that turns a record into a PDF.); \"delete\" (Move a document template to the bin.); \"generate\" (Make a PDF from a record with a document template and keep it with the record.); \"update\" (Change a document template.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: \"delete\" (Move a document template to the bin.) ChatGPT asks the user to confirm first."
+      }
+    },
+    "manage_email_campaigns": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"cancel\" (Stop a send that is still in progress.); \"send\" (Send one template to a list of records.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Reaches people or services outside the user's workspace: \"send\" (Send one template to a list of records.) It uses data from, or shares data with, a service or person outside the user's workspace.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: \"cancel\" (Stop a send that is still in progress.) ChatGPT asks the user to confirm first."
+      }
+    },
+    "manage_email_templates": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"create\" (Save a reusable email template for one table, with {{placeholders}} filled from each recipient record when sent.); \"delete\" (Delete an email template.); \"update\" (Change an email template: its name, subject, body or copied addresses.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: \"delete\" (Delete an email template.) ChatGPT asks the user to confirm first."
+      }
+    },
+    "manage_forms": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"create\" (Create a public form that saves each answer as a new record in a table.); \"delete\" (Delete a form.); \"new_link\" (Give a form a new public link.); \"update\" (Change a form: title, description, open or closed, the thank-you message, or where people go after answering.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: \"delete\" (Delete a form.) ChatGPT asks the user to confirm first."
+      }
+    },
+    "manage_groups": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"add_member\" (Give someone access to a group at a chosen level.); \"create\" (Create a workspace group to organize related views.); \"delete\" (Delete a group from the workspace.); \"duplicate\" (Copy a group, its views and its record assignments into a new group.); \"remove_member\" (Take away a person's access to a group.); \"update\" (Update a group's name, description, or settings.); \"update_member_role\" (Change what someone can do in a group — for example from EDITOR down to VIEWER.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: \"delete\" (Delete a group from the workspace.); \"remove_member\" (Take away a person's access to a group.) ChatGPT asks the user to confirm first."
+      }
+    },
+    "manage_inbox": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"mark\" (Mark a team-inbox conversation as read or unread — for you only; teammates keep their own.); \"reply\" (Reply to a team-inbox conversation as the shared mailbox, in the same thread: an email for email, a text for texts.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Reaches people or services outside the user's workspace: \"reply\" (Reply to a team-inbox conversation as the shared mailbox, in the same thread: an email for email, a text for texts.) It uses data from, or shares data with, a service or person outside the user's workspace.",
+        "destructive_justification": "Only adds new data or makes small edits that the user can change back. It never deletes or overwrites existing data."
+      }
+    },
+    "manage_meeting_bookings": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"add_guests\" (Invite extra people to a booked appointment.); \"book\" (Book a meeting for a guest, exactly as if they used the booking page: the guest and hosts get a calendar invite and email, and the guest is saved as a contact.); \"cancel\" (Cancel a booked meeting and tell everyone invited.); \"create_session\" (Schedule a session of an event people sign up for — once, or repeating daily or weekly.); \"mark_attendance\" (After a booked meeting, record whether the guest came (met) or didn't (no_show).); \"reassign\" (Hand a booked meeting to another host.); \"remove_attendee\" (Take one person off a booked meeting or event session and email them that they are no longer invited.); \"reschedule\" (Move a booked meeting to a new start time.); \"update\" (Change how many people can sign up for one event session.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Reaches people or services outside the user's workspace: \"add_guests\" (Invite extra people to a booked appointment.); \"book\" (Book a meeting for a guest, exactly as if they used the booking page: the guest and hosts get a calendar invite and email, and the guest is saved as a contact.); \"reassign\" (Hand a booked meeting to another host.); \"reschedule\" (Move a booked meeting to a new start time.) It uses data from, or shares data with, a service or person outside the user's workspace.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: \"cancel\" (Cancel a booked meeting and tell everyone invited.); \"remove_attendee\" (Take one person off a booked meeting or event session and email them that they are no longer invited.) ChatGPT asks the user to confirm first."
+      }
+    },
+    "manage_meeting_settings": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"enable\" (Switch on Meetings for the workspace so you can make booking pages.); \"set_host_hours\" (Admins: set the hours a teammate takes meetings in, e.g.); \"set_my_availability\" (Set the hours you take meetings in, for every booking page you host.); \"set_shared_calendar\" (Turn the read-only meetings calendar link on or off, or give it a new address so the old one stops working.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Only adds new data or makes small edits that the user can change back. It never deletes or overwrites existing data."
+      }
+    },
+    "manage_meeting_types": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"create_reminder\" (Add a reminder email to a booking page.); \"create\" (Create a booking page (meeting type) guests use to book time with your team.); \"delete_reminder\" (Remove a reminder and its email from a booking page.); \"delete\" (Delete a booking page (meeting type) with its bookings and reminders.); \"new_link\" (Give a booking page a new link.); \"update_reminder\" (Change when a reminder is sent and to whom, or switch it on or off.); \"update\" (Change a booking page (meeting type): name, length, hosts, who replies go to, branding, or switch it off.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Reaches people or services outside the user's workspace: \"update_reminder\" (Change when a reminder is sent and to whom, or switch it on or off.) It uses data from, or shares data with, a service or person outside the user's workspace.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: \"delete_reminder\" (Remove a reminder and its email from a booking page.); \"delete\" (Delete a booking page (meeting type) with its bookings and reminders.) ChatGPT asks the user to confirm first."
+      }
+    },
+    "manage_notes": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"create\" (Create a workspace note from one text value.); \"delete\" (Delete a note from normal workspace views.); \"edit\" (Replace the text of an existing note.); \"switch_visibility\" (Switch a note between private and shared with the workspace.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: \"delete\" (Delete a note from normal workspace views.) ChatGPT asks the user to confirm first."
+      }
+    },
+    "manage_portals": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"create\" (Create a portal: a small site where people outside the workspace see, edit or download their own records, fill a form or book a meeting.); \"delete\" (Move a portal to the bin.); \"new_link\" (Give a portal a new link.); \"update\" (Change a portal.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Reaches people or services outside the user's workspace: \"create\" (Create a portal: a small site where people outside the workspace see, edit or download their own records, fill a form or book a meeting.); \"delete\" (Move a portal to the bin.); \"new_link\" (Give a portal a new link.); \"update\" (Change a portal.) It uses data from, or shares data with, a service or person outside the user's workspace.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: \"delete\" (Move a portal to the bin.) ChatGPT asks the user to confirm first."
+      }
+    },
+    "manage_records": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"add_to_group\" (Add one or more existing records to a group.); \"delete\" (Move records to the Bin.); \"merge\" (Merge duplicate records into one.); \"remove_from_group\" (Remove one or more existing records from a group.); \"restore\" (Bring records back from the Bin, undoing a delete from the last 30 days.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: \"delete\" (Move records to the Bin.); \"merge\" (Merge duplicate records into one.) ChatGPT asks the user to confirm first."
+      }
+    },
+    "manage_reminders": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"complete\" (Mark a one-time reminder as done.); \"create\" (Create a reminder that notifies someone at a chosen time, once or on a repeating schedule.); \"delete\" (Cancel a reminder so it never fires.); \"update\" (Change a reminder: its text, when a one-time reminder fires, or whether a repeating one is paused.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: \"delete\" (Cancel a reminder so it never fires.) ChatGPT asks the user to confirm first."
+      }
+    },
+    "manage_timers": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"start\" (Start logging your time on a record.); \"stop\" (Stop your running timer and keep the time as a time entry.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Only adds new data or makes small edits that the user can change back. It never deletes or overwrites existing data."
+      }
+    },
+    "manage_views": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"create\" (Create a view in a group for a specific table.); \"delete\" (Delete a view from the workspace.); \"update\" (Update a view's name, type, or settings.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: \"delete\" (Delete a view from the workspace.) ChatGPT asks the user to confirm first."
+      }
+    },
+    "manage_workflows": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"cancel_runs\" (Stop automation runs that are still going or waiting, along with anything they started.); \"delete\" (Delete one version of a saved automation.); \"pause_runs\" (Pause runs that are still going, along with everything they started.); \"run\" (Run a published workflow by its slug and wait for the result.); \"save_draft\" (Save a checked automation into the workspace switched OFF, so it never runs until a person turns it on in the app.); \"update\" (Replace a saved automation with a corrected definition.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Reaches people or services outside the user's workspace: \"run\" (Run a published workflow by its slug and wait for the result.) It uses data from, or shares data with, a service or person outside the user's workspace.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: \"cancel_runs\" (Stop automation runs that are still going or waiting, along with anything they started.); \"delete\" (Delete one version of a saved automation.) ChatGPT asks the user to confirm first."
+      }
+    },
+    "manage_workspace": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace through these actions: \"add_managed\" (Manage another of your organizations from this one, as a client organization.); \"add_member\" (Invite someone to the workspace by email.); \"copy\" (Copy setup (objects, groups with their views and dashboards, forms, email and document templates, workflows) from this organization into another you run.); \"create\" (Create a new organization you run: from a template, or with the setup of another organization you run copied in.); \"remove_managed\" (Stop managing a client organization from this one, or, naming the organization that manages this one, leave it.); \"remove_member\" (Take someone out of the workspace and all its groups.); \"update\" (Rename the workspace or change its country, currency or language.); \"update_member_role\" (Change what someone may do in the workspace, e.g.) ChatGPT asks the user before it runs.",
+        "open_world_justification": "Reaches people or services outside the user's workspace: \"add_member\" (Invite someone to the workspace by email.); \"create\" (Create a new organization you run: from a template, or with the setup of another organization you run copied in.) It uses data from, or shares data with, a service or person outside the user's workspace.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: \"remove_member\" (Take someone out of the workspace and all its groups.) ChatGPT asks the user to confirm first."
+      }
+    },
+    "meeting_bookings": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: \"find_slots\" (Find the free times a meeting type can be booked in a window of up to 31 days.); \"list\" (List meetings guests have booked through booking pages, soonest first, with who booked, the hosts and the video link.) It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "meeting_settings": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: \"host_availability\" (Admins: read the hours a teammate takes meetings in, and their days off.); \"my_availability\" (Read the hours you take meetings in, for every booking page you host, and your days off.); \"shared_calendar\" (See whether the read-only meetings calendar link is on, and its address.); \"hosts\" (See who can take bookings and what each person still has to do (connect their email, set working hours).) It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "meeting_types": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: \"get\" (Read one meeting type and the questions a guest must answer to book it.); \"reminders\" (List a booking page's reminder emails: when each is sent, to whom, and whether it is on.); \"list\" (List the bookable meeting types (booking pages) in this workspace, with each public booking link.) It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "portals": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: \"get\" (Read one portal: who signs in, its pages and its public link.); \"list\" (List the portals people outside the workspace use (customers, members, partners), with each one’s public link while it is on.) It never creates, changes or deletes anything.",
+        "open_world_justification": "Reaches people or services outside the user's workspace: \"get\" (Read one portal: who signs in, its pages and its public link.); \"list\" (List the portals people outside the workspace use (customers, members, partners), with each one’s public link while it is on.) It uses data from, or shares data with, a service or person outside the user's workspace.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "query_messages": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: Find messages with filters such as integration, searchable text tokens, links, and time window. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "query_records_by_view": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: Read the records a saved view shows, with that view's own filters and sort already applied. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "read_website": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace: Read one page of a public website as text: what the page says, plus `links` to other pages on the same site, so you can read the next one (about, team, pricing, contact). ChatGPT asks the user before it runs.",
+        "open_world_justification": "Reaches people or services outside the user's workspace: Read one page of a public website as text: what the page says, plus `links` to other pages on the same site, so you can read the next one (about, team, pricing, contact). It uses data from, or shares data with, a service or person outside the user's workspace.",
+        "destructive_justification": "Only adds new data or makes small edits that the user can change back. It never deletes or overwrites existing data."
+      }
+    },
+    "record_creation": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace: Create records from prepared table data and group mappings, with duplicate resolution per table. ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Only adds new data or makes small edits that the user can change back. It never deletes or overwrites existing data."
+      }
+    },
+    "record_files": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: \"list\" (List a record's Files tab: folders, uploads and documents, with each PDF's signing state and the roles its fields need.); \"signing_status\" (Who has signed and who is still to sign, for one signing or every signing of a record.) It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "record_statistic": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: Generate metric, bar, pie, grouped bar, or stacked bar data from record data using filters and grouping. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "search_knowledge": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: Find the passages in the workspace's knowledge (help articles, guides, policies — its article objects) that answer a question. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "search_records": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: Search records using exact structured field filters and return paginated simplified records, including simplified linked records and users. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "semantic_search_messages": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: Find messages by meaning using natural language. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "semantic_search_records": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: Find records by meaning using natural language text and return paginated simplified records. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "send_for_signature": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace: Email a PDF from a record to people to sign. ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Only adds new data or makes small edits that the user can change back. It never deletes or overwrites existing data."
+      }
+    },
+    "send_message": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace: Send an SMS to a contact (toRecordId) or a phone number (to). ChatGPT asks the user before it runs.",
+        "open_world_justification": "Reaches people or services outside the user's workspace: Send an SMS to a contact (toRecordId) or a phone number (to). It uses data from, or shares data with, a service or person outside the user's workspace.",
+        "destructive_justification": "Only adds new data or makes small edits that the user can change back. It never deletes or overwrites existing data."
+      }
+    },
+    "set_field_counter": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace: Choose the number the next new record gets in a numbered field — e.g. ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Only adds new data or makes small edits that the user can change back. It never deletes or overwrites existing data."
+      }
+    },
+    "start_workflow_run": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace: Start a manual workflow from list_runnable_workflows. ChatGPT asks the user before it runs.",
+        "open_world_justification": "Reaches people or services outside the user's workspace: Start a manual workflow from list_runnable_workflows. It uses data from, or shares data with, a service or person outside the user's workspace.",
+        "destructive_justification": "Only adds new data or makes small edits that the user can change back. It never deletes or overwrites existing data."
+      }
+    },
+    "suggest_view_filters": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: Turn a plain description of who or what to find into a table's filters, the same filters a saved view uses, with how many records match. It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "update_field_on_records": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace: Set the same field values on many records at once, leaving their other fields untouched. ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: Set the same field values on many records at once, leaving their other fields untouched. ChatGPT asks the user to confirm first."
+      }
+    },
+    "update_record": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace: Update one or more records by ID and return simplified updated records. ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: Update one or more records by ID and return simplified updated records. ChatGPT asks the user to confirm first."
+      }
+    },
+    "upsert_table": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes data in the user's workspace: Create a table or update its schema in the workspace. ChatGPT asks the user before it runs.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Can delete or overwrite existing data in a way that cannot simply be undone: Create a table or update its schema in the workspace. ChatGPT asks the user to confirm first."
+      }
+    },
+    "views": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: \"get\" (Get one view with its settings and details.); \"list\" (List all views in a group.) It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "workflows": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: \"stats\" (How an automation's runs are going, counted step by step: how many reached each step, are on it now, skipped it or ended there and why.); \"status\" (Check how a workflow run finished, and read its output when it is done.); \"step_details\" (Get exactly what each step needs and gives back (up to 10 at once).); \"list\" (List workflows published as callable API endpoints, identified by endpoint slug.); \"runs\" (See which automations ran in this workspace and how each went — still going, waiting, finished, failed or stopped.); \"steps\" (Find the building blocks an automation can use — sending a message, changing a record, checking a condition — including actions of the connected apps.); \"saved\" (List every automation saved in the workspace, switched on or off, so you can confirm that a draft you saved is there.); \"validate\" (Check an automation definition without saving anything.) It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    },
+    "workspace": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only looks up data in the user's own workspace: \"managed\" (List the client organizations this organization manages (with your role in each, or none if you are not in it), and the organization that manages this one, if any.); \"list\" (List every organization you belong to, with your role in each and which one this chat is in.); \"members\" (List everyone in the workspace with their email, name and role (ADMIN, EDITOR or VIEWER).); \"copy_preview\" (See what copying setup from this organization into another would add there, what is already there and what can’t be found, without changing anything.) It never creates, changes or deletes anything.",
+        "open_world_justification": "Works only inside the user's own workspace. It does not send, post or publish anything to outside people, sites or services.",
+        "destructive_justification": "Read-only: it cannot change or delete anything."
+      }
+    }
+  }
+}
