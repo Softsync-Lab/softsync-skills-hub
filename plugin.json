@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "softsync",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Work with your SoftSync CRM from any AI assistant: find and update companies, contacts and deals, read emails and meeting summaries, check your calendar and book meetings, write notes, set reminders, manage forms and email templates, and run your automations.",
   "author": {
     "name": "SoftSync",
@@ -72,13 +72,13 @@
             {
               "description": "Creates a reminder after confirming the details.",
               "prompt": "Remind me to follow up with Acme Corp next Tuesday at 9am.",
-              "tools_triggered": "create_reminder",
+              "tools_triggered": "manage_reminders",
               "expected_behavior": "Shows the reminder text and time, asks for a yes, then creates it and confirms it was saved."
             },
             {
               "description": "Writes a note on a company record.",
               "prompt": "Add a note to Acme Corp: discussed renewal pricing, they want a proposal by Friday.",
-              "tools_triggered": "search_records, create_note",
+              "tools_triggered": "search_records, manage_notes",
               "expected_behavior": "Finds Acme Corp and saves the note on its record, then confirms the note was added."
             },
             {
