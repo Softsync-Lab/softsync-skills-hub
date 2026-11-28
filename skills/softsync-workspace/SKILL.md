@@ -1,6 +1,6 @@
 ---
 name: softsync-workspace
-description: "Run the workspace itself: who is in it and what they may do, its name, country and currency, and ready-made add-ons such as a service desk. Use when the user wants to invite or remove a teammate, change a role, or install an add-on."
+description: "Run the workspace itself: who is in it and what they may do, its name, country and currency, what it knows about the business, and ready-made add-ons such as a service desk. Use when the user wants to invite or remove a teammate, change a role, or install an add-on."
 ---
 
 <!-- Generated from the SoftSync API skills. Edit them there and re-export. -->
@@ -15,6 +15,9 @@ description: "Run the workspace itself: who is in it and what they may do, its n
 
 ## Settings
 `manage_workspace` with action `update`: the name, country, currency or language. Send only what changes.
+
+## The business profile
+`get_business_profile`: what the workspace knows about the business — its name, what it sells and for how much, who it sells to, and common questions. Every writer in the workspace reads it. `manage_business_profile` with action `rescan` reads the website again (facts the user changed are kept); action `update` changes facts by hand, and null takes one out.
 
 ## Other organizations you run
 - `workspace` with action `list`: the organizations you belong to; action `managed`: the ones this organization manages.

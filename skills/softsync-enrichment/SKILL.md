@@ -22,5 +22,5 @@ Run `find_leads` first so the user knows how many match, say what it will cost, 
 ## Rules
 - A personal email address alone is not enough; ask for the website, organisation number or LinkedIn profile.
 - Ask for email addresses only when the user wants them.
-- Each source that finds something costs one enrichment credit. Repeating a lookup within an hour is free.
-- Adding companies costs 1 credit each, 2 per person and 10 per email found. Give the number before you start.
+- Each company database that finds something costs one enrichment credit; official company records are free. Repeating a lookup within an hour is free.
+- Adding companies costs 1 credit each, 1 per person and 1 per email found. Give the number before you start.
