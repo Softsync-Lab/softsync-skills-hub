@@ -80,6 +80,8 @@ The iOS simulator gets real pushes from Apple on a Mac with Apple silicon. The A
 
 ## Send pushes from SoftSync
 
+**Want it ready-made?** The [push cookbook](cookbook) has eight recipes (an order confirmed, a ticket solved, a reminder the evening before, a push right at the pickup time…). Each is one sentence to copy into Autopilot.
+
 ### By hand
 
 Open a contact that has an **App user ID**, choose **Push** and write the message. It goes to all their phones and browsers at once.
