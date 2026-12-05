@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+# Made by `npx cap add ios` / `npx cap add android` (see the README).
+ios/
+android/
+google-services.json
+package-lock.json

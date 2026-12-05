@@ -1,0 +1,6 @@
+.gradle/
+build/
+local.properties
+.idea/
+# Your Firebase app file: download it into app/ (see the README); not committed.
+app/google-services.json

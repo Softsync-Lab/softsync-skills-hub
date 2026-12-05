@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+.env
+# Made by `expo run:ios` / `expo run:android`.
+ios/
+android/
+# Your Firebase app file (see the README); not committed.
+google-services.json
+package-lock.json

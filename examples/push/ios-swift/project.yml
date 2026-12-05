@@ -1,0 +1,44 @@
+# The Xcode project is made from this file: `xcodegen` (brew install xcodegen).
+name: PushExample
+options:
+  bundleIdPrefix: ai.softsync
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    # Your Apple team and app. The bundle ID must match the one you gave the
+    # app when you connected it (Settings → Integrations → your app).
+    DEVELOPMENT_TEAM: L5Y5G9MXUY
+    APP_BUNDLE_ID: ai.softsync.pushexample
+    # Where your small server runs. A simulator reaches your Mac as localhost;
+    # a real phone needs your Mac's address on the network, or a public URL.
+    PUSH_SERVER_URL: http://localhost:8790
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  PushExample:
+    type: application
+    platform: iOS
+    sources: [PushExample]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        CODE_SIGN_ENTITLEMENTS: PushExample/PushExample.entitlements
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: PushExample/Info.plist
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Push Example
+    dependencies:
+      - target: NotificationService
+  NotificationService:
+    type: app-extension
+    platform: iOS
+    sources: [NotificationService]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).NotificationService
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: NotificationService/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: NotificationService

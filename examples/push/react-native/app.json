@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Push Example",
+    "slug": "push-example",
+    "version": "1.0.0",
+    "ios": {
+      "bundleIdentifier": "ai.softsync.pushexample",
+      "appleTeamId": "L5Y5G9MXUY",
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        }
+      }
+    },
+    "android": {
+      "package": "ai.softsync.pushexample",
+      "googleServicesFile": "./google-services.json"
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "mode": "development"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ]
+  }
+}

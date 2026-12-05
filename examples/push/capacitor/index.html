@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Push example</title>
+    <style>
+      body { font: 16px -apple-system, system-ui, sans-serif; margin: 0; padding: calc(env(safe-area-inset-top) + 24px) 24px 24px; background: #f6f6f8; color: #111; }
+      h1 { font-size: 28px; margin: 0 0 24px; }
+      section { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+      label { display: block; font-size: 13px; color: #666; margin-bottom: 6px; }
+      input { width: 100%; box-sizing: border-box; font-size: 16px; padding: 10px; border: 1px solid #ddd; border-radius: 8px; }
+      button { display: block; width: 100%; font-size: 16px; padding: 12px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; }
+      button:disabled { opacity: 0.4; }
+      button.quiet { background: transparent; color: #dc2626; }
+      .status { font-size: 13px; color: #666; margin-top: 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Push example</h1>
+    <section>
+      <label for="user">Signed in as</label>
+      <input id="user" autocapitalize="off" autocorrect="off" />
+    </section>
+    <section>
+      <button id="allow">Allow notifications</button>
+      <div class="status" id="status">Not registered yet</div>
+    </section>
+    <section>
+      <button id="test" disabled>Send me a test push</button>
+    </section>
+    <section id="lastBox" hidden>
+      <label>Last push</label>
+      <div id="last"></div>
+    </section>
+    <button id="signOut" class="quiet" disabled>Sign out</button>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
