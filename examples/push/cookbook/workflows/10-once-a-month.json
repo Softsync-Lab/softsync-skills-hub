@@ -17,7 +17,7 @@
       "stepName": "core.record.search_records",
       "stepVersion": "1.0.0",
       "label": "Find contacts with the app",
-      "description": "Contacts whose App user ID is set have the app.",
+      "description": "Contacts whose App user ID is set have the app, 100 at a time.",
       "input": {
         "table": "contacts",
         "limit": 100,
@@ -26,7 +26,8 @@
             "field": "app_user_id",
             "operator": "is_not_empty"
           }
-        ]
+        ],
+        "cursor": "$.state.cursor"
       },
       "next": "send_to_each"
     },
@@ -46,7 +47,38 @@
           "text": "Your monthly statement is ready in the app."
         }
       },
-      "next": "done"
+      "next": "more"
+    },
+    {
+      "id": "more",
+      "type": "branch",
+      "label": "More than 100?",
+      "description": "Fetch the next 100 until everyone is done.",
+      "branches": [
+        {
+          "when": {
+            "path": "$.output.find_app_contacts.hasNextPage",
+            "op": "eq",
+            "value": true
+          },
+          "next": "next_page"
+        }
+      ],
+      "defaultNext": "done"
+    },
+    {
+      "id": "next_page",
+      "type": "step",
+      "stepName": "core.control.state_patch",
+      "stepVersion": "1.0.0",
+      "label": "Remember where we stopped",
+      "description": "The next search starts after the last one found.",
+      "input": {
+        "patch": {
+          "cursor": "$.output.find_app_contacts.nextCursor"
+        }
+      },
+      "next": "find_app_contacts"
     },
     {
       "id": "done",

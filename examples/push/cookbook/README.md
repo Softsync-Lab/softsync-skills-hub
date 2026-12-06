@@ -101,6 +101,8 @@ When a contact's status changes to Active, send a push to that contact: "Welcome
 
 Times are your own: "at 8" means 8 in the time zone on your profile. The draft shows the time zone it used, so you can check it before you turn it on.
 
+A schedule reaches everyone, however many there are. It finds them 100 at a time and goes back for the next 100 until nobody is left. You see this as the **More than 100?** step in the draft.
+
 ### 6. Today's the day
 
 Everyone who's due today hears it first thing, and nobody on your team has to remember.

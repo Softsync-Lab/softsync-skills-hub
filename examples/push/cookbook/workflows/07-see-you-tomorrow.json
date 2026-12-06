@@ -17,7 +17,7 @@
       "stepName": "core.record.search_records",
       "stepVersion": "1.0.0",
       "label": "Find the deals due tomorrow",
-      "description": "Only the records whose date falls in the window.",
+      "description": "Only the records whose date falls in the window, 100 at a time.",
       "input": {
         "table": "deals",
         "limit": 100,
@@ -32,7 +32,8 @@
             "operator": "lte",
             "value": "P1D"
           }
-        ]
+        ],
+        "cursor": "$.state.cursor"
       },
       "next": "push_each"
     },
@@ -55,7 +56,38 @@
           ]
         }
       },
-      "next": "done"
+      "next": "more"
+    },
+    {
+      "id": "more",
+      "type": "branch",
+      "label": "More than 100?",
+      "description": "Fetch the next 100 until everyone is done.",
+      "branches": [
+        {
+          "when": {
+            "path": "$.output.due.hasNextPage",
+            "op": "eq",
+            "value": true
+          },
+          "next": "next_page"
+        }
+      ],
+      "defaultNext": "done"
+    },
+    {
+      "id": "next_page",
+      "type": "step",
+      "stepName": "core.control.state_patch",
+      "stepVersion": "1.0.0",
+      "label": "Remember where we stopped",
+      "description": "The next search starts after the last one found.",
+      "input": {
+        "patch": {
+          "cursor": "$.output.due.nextCursor"
+        }
+      },
+      "next": "due"
     },
     {
       "id": "done",
