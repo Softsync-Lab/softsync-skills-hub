@@ -1,0 +1,67 @@
+{
+  "name": "pickup_tomorrow_push",
+  "version": "1.0.0",
+  "displayName": "Pickup tomorrow push",
+  "description": "Every evening at 6, push the contact of each deal whose close date is tomorrow.",
+  "trigger": {
+    "type": "cron",
+    "cron": "0 18 * * *",
+    "timezone": "Europe/Oslo",
+    "scope": "user"
+  },
+  "startAt": "due",
+  "nodes": [
+    {
+      "id": "due",
+      "type": "step",
+      "stepName": "core.record.search_records",
+      "stepVersion": "1.0.0",
+      "label": "Find the deals due tomorrow",
+      "description": "Only the records whose date falls in the window.",
+      "input": {
+        "table": "deals",
+        "limit": 100,
+        "fieldFilters": [
+          {
+            "field": "close_date",
+            "operator": "gt",
+            "value": "P0D"
+          },
+          {
+            "field": "close_date",
+            "operator": "lte",
+            "value": "P1D"
+          }
+        ]
+      },
+      "next": "push_each"
+    },
+    {
+      "id": "push_each",
+      "type": "foreach",
+      "label": "Push each contact",
+      "description": "One push to each deal's contact.",
+      "itemsPath": "$.output.due.items",
+      "itemVar": "deal",
+      "step": {
+        "stepName": "core.message.send",
+        "stepVersion": "1.0.0",
+        "input": {
+          "channel": "push",
+          "toRecordId": "$.vars.deal.data.contacts",
+          "text": "See you tomorrow! Your bike will be ready.",
+          "recordIds": [
+            "$.vars.deal.id"
+          ]
+        }
+      },
+      "next": "done"
+    },
+    {
+      "id": "done",
+      "type": "end",
+      "label": "Finish",
+      "description": "Done."
+    }
+  ]
+}

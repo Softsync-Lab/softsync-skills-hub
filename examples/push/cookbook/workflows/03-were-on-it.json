@@ -1,0 +1,54 @@
+{
+  "name": "ticket_in_progress_push",
+  "version": "1.0.0",
+  "displayName": "Ticket in progress push",
+  "description": "When a support ticket moves to In progress, push the ticket's contact that someone is on it.",
+  "trigger": {
+    "type": "event",
+    "scope": "workspace",
+    "entity": "record",
+    "actions": [
+      "updated"
+    ],
+    "tableApiNames": [
+      "support_tickets"
+    ],
+    "changedFields": [
+      "status"
+    ],
+    "transitions": [
+      {
+        "fieldId": "status",
+        "to": [
+          "in_progress"
+        ]
+      }
+    ]
+  },
+  "startAt": "push",
+  "nodes": [
+    {
+      "id": "push",
+      "type": "step",
+      "stepName": "core.message.send",
+      "stepVersion": "1.0.0",
+      "label": "Push that we're on it",
+      "description": "Tell the ticket's contact a person picked up their request.",
+      "input": {
+        "channel": "push",
+        "toRecordId": "$.input.entity.new.data.contacts",
+        "text": "We're looking at your request now.",
+        "recordIds": [
+          "$.input.entity.id"
+        ]
+      },
+      "next": "done"
+    },
+    {
+      "id": "done",
+      "type": "end",
+      "label": "Finish",
+      "description": "Done once the push is sent, or skipped for someone without the app."
+    }
+  ]
+}

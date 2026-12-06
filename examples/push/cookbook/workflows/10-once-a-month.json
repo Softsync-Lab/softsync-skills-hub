@@ -1,0 +1,58 @@
+{
+  "name": "monthly_statement_push",
+  "version": "1.0.0",
+  "displayName": "Monthly statement push",
+  "description": "On the 1st of every month at 9:00, push every contact who has the app that their monthly statement is ready.",
+  "trigger": {
+    "type": "cron",
+    "cron": "0 9 1 * *",
+    "timezone": "Europe/Oslo",
+    "scope": "user"
+  },
+  "startAt": "find_app_contacts",
+  "nodes": [
+    {
+      "id": "find_app_contacts",
+      "type": "step",
+      "stepName": "core.record.search_records",
+      "stepVersion": "1.0.0",
+      "label": "Find contacts with the app",
+      "description": "Contacts whose App user ID is set have the app.",
+      "input": {
+        "table": "contacts",
+        "limit": 100,
+        "fieldFilters": [
+          {
+            "field": "app_user_id",
+            "operator": "is_not_empty"
+          }
+        ]
+      },
+      "next": "send_to_each"
+    },
+    {
+      "id": "send_to_each",
+      "type": "foreach",
+      "label": "Push each of them",
+      "description": "One push to each contact with the app.",
+      "itemsPath": "$.output.find_app_contacts.items",
+      "itemVar": "contact",
+      "step": {
+        "stepName": "core.message.send",
+        "stepVersion": "1.0.0",
+        "input": {
+          "channel": "push",
+          "toRecordId": "$.vars.contact.id",
+          "text": "Your monthly statement is ready in the app."
+        }
+      },
+      "next": "done"
+    },
+    {
+      "id": "done",
+      "type": "end",
+      "label": "Finish",
+      "description": "Done once everyone with the app has the push."
+    }
+  ]
+}

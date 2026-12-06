@@ -1,0 +1,49 @@
+{
+  "name": "order_stage_push",
+  "version": "1.0.0",
+  "displayName": "Order stage push",
+  "description": "When a deal's stage changes, push the deal's contact the new stage.",
+  "trigger": {
+    "type": "event",
+    "scope": "workspace",
+    "entity": "record",
+    "actions": [
+      "updated"
+    ],
+    "tableApiNames": [
+      "deals"
+    ],
+    "changedFields": [
+      "stage"
+    ]
+  },
+  "startAt": "push",
+  "nodes": [
+    {
+      "id": "push",
+      "type": "step",
+      "stepName": "core.message.send",
+      "stepVersion": "1.0.0",
+      "label": "Push the new stage",
+      "description": "Tell the deal's contact which stage their order is at now.",
+      "input": {
+        "channel": "push",
+        "toRecordId": "$.input.entity.new.data.contacts",
+        "text": "Your order is now at: {{stage}}",
+        "recordIds": [
+          "$.input.entity.id"
+        ],
+        "variables": {
+          "stage": "$.input.entity.new.data.stage"
+        }
+      },
+      "next": "done"
+    },
+    {
+      "id": "done",
+      "type": "end",
+      "label": "Finish",
+      "description": "Done once the push is sent, or skipped for someone without the app."
+    }
+  ]
+}

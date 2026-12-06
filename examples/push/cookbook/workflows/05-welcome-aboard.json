@@ -1,0 +1,54 @@
+{
+  "name": "welcome_active_push",
+  "version": "1.0.0",
+  "displayName": "Welcome push for active contacts",
+  "description": "When a contact's status changes to Active, push that contact a welcome.",
+  "trigger": {
+    "type": "event",
+    "scope": "workspace",
+    "entity": "record",
+    "actions": [
+      "updated"
+    ],
+    "tableApiNames": [
+      "contacts"
+    ],
+    "changedFields": [
+      "status"
+    ],
+    "transitions": [
+      {
+        "fieldId": "status",
+        "to": [
+          "active"
+        ]
+      }
+    ]
+  },
+  "startAt": "push",
+  "nodes": [
+    {
+      "id": "push",
+      "type": "step",
+      "stepName": "core.message.send",
+      "stepVersion": "1.0.0",
+      "label": "Push the welcome",
+      "description": "Welcome the contact when their status becomes Active.",
+      "input": {
+        "channel": "push",
+        "toRecordId": "$.input.entity.id",
+        "text": "Welcome! Your account is now active.",
+        "recordIds": [
+          "$.input.entity.id"
+        ]
+      },
+      "next": "done"
+    },
+    {
+      "id": "done",
+      "type": "end",
+      "label": "Finish",
+      "description": "Done once the push is sent, or skipped for someone without the app."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "order_confirmed_push",
+  "version": "1.0.0",
+  "displayName": "Order confirmed push",
+  "description": "When a deal moves to Won, push the deal's contact that the order is confirmed.",
+  "trigger": {
+    "type": "event",
+    "scope": "workspace",
+    "entity": "record",
+    "actions": [
+      "updated"
+    ],
+    "tableApiNames": [
+      "deals"
+    ],
+    "changedFields": [
+      "stage"
+    ],
+    "transitions": [
+      {
+        "fieldId": "stage",
+        "to": [
+          "won"
+        ]
+      }
+    ]
+  },
+  "startAt": "push",
+  "nodes": [
+    {
+      "id": "push",
+      "type": "step",
+      "stepName": "core.message.send",
+      "stepVersion": "1.0.0",
+      "label": "Push the order confirmation",
+      "description": "Tell the deal's contact their order is confirmed.",
+      "input": {
+        "channel": "push",
+        "toRecordId": "$.input.entity.new.data.contacts",
+        "text": "Your order is confirmed. We'll tell you when it's ready.",
+        "recordIds": [
+          "$.input.entity.id"
+        ]
+      },
+      "next": "done"
+    },
+    {
+      "id": "done",
+      "type": "end",
+      "label": "Finish",
+      "description": "Done once the push is sent, or skipped for someone without the app."
+    }
+  ]
+}

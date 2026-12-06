@@ -1,0 +1,87 @@
+{
+  "name": "pickup_time_push",
+  "version": "1.0.0",
+  "displayName": "Pickup time push",
+  "description": "When a deal's close date is set or moved, wait until that date and time, then push the deal's contact. A date moved again sends at the new time only.",
+  "trigger": {
+    "type": "event",
+    "scope": "workspace",
+    "entity": "record",
+    "actions": [
+      "updated"
+    ],
+    "tableApiNames": [
+      "deals"
+    ],
+    "changedFields": [
+      "close_date"
+    ]
+  },
+  "startAt": "wait",
+  "nodes": [
+    {
+      "id": "wait",
+      "type": "step",
+      "stepName": "core.sleep",
+      "stepVersion": "1.0.0",
+      "label": "Wait for the pickup time",
+      "description": "Pause until the date and time on the deal.",
+      "input": {
+        "wakeAt": "$.input.entity.new.data.close_date"
+      },
+      "next": "deal"
+    },
+    {
+      "id": "deal",
+      "type": "step",
+      "stepName": "core.record.get_record_by_id",
+      "stepVersion": "1.0.0",
+      "label": "Read the deal again",
+      "description": "See whether the time was moved while waiting.",
+      "input": {
+        "recordId": "$.input.entity.id"
+      },
+      "next": "still_now"
+    },
+    {
+      "id": "still_now",
+      "type": "branch",
+      "label": "Is the time unchanged?",
+      "description": "A moved time has its own wait, so this one stops.",
+      "branches": [
+        {
+          "when": {
+            "path": "$.output.deal.data.close_date",
+            "op": "eq",
+            "value": "$.input.entity.new.data.close_date"
+          },
+          "next": "push"
+        }
+      ],
+      "defaultNext": "done"
+    },
+    {
+      "id": "push",
+      "type": "step",
+      "stepName": "core.message.send",
+      "stepVersion": "1.0.0",
+      "label": "Push that it's time",
+      "description": "Tell the deal's contact their bike is ready now.",
+      "input": {
+        "channel": "push",
+        "toRecordId": "$.output.deal.data.contacts",
+        "text": "It's pickup time. Your bike is waiting at the front desk.",
+        "recordIds": [
+          "$.input.entity.id"
+        ]
+      },
+      "next": "done"
+    },
+    {
+      "id": "done",
+      "type": "end",
+      "label": "Finish",
+      "description": "Done."
+    }
+  ]
+}

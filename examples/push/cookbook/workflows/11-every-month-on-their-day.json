@@ -1,0 +1,115 @@
+{
+  "name": "monthly_checkin_push",
+  "version": "1.0.0",
+  "displayName": "Monthly check-in push",
+  "description": "Every morning at 9, push each contact whose next follow-up date is today, then move that date one month later.",
+  "trigger": {
+    "type": "cron",
+    "cron": "0 9 * * *",
+    "timezone": "Europe/Oslo",
+    "scope": "user"
+  },
+  "startAt": "due",
+  "nodes": [
+    {
+      "id": "due",
+      "type": "step",
+      "stepName": "core.record.search_records",
+      "stepVersion": "1.0.0",
+      "label": "Find the contacts due today",
+      "description": "Contacts whose next follow-up date is today.",
+      "input": {
+        "table": "contacts",
+        "limit": 100,
+        "fieldFilters": [
+          {
+            "field": "next_follow_up_date",
+            "operator": "gt",
+            "value": "-P1D"
+          },
+          {
+            "field": "next_follow_up_date",
+            "operator": "lte",
+            "value": "P0D"
+          }
+        ]
+      },
+      "next": "each"
+    },
+    {
+      "id": "each",
+      "type": "foreach",
+      "label": "For each of them",
+      "description": "Push, then move their date a month on.",
+      "itemsPath": "$.output.due.items",
+      "itemVar": "contact",
+      "subgraph": {
+        "startAt": "push",
+        "nodes": [
+          {
+            "id": "push",
+            "type": "step",
+            "stepName": "core.message.send",
+            "stepVersion": "1.0.0",
+            "label": "Push the check-in",
+            "description": "Remind the contact it's their day.",
+            "input": {
+              "channel": "push",
+              "toRecordId": "$.vars.contact.id",
+              "text": "Time for your monthly check-in. Open the app to book.",
+              "recordIds": [
+                "$.vars.contact.id"
+              ]
+            },
+            "next": "next_date",
+            "onFailedNext": "next_date"
+          },
+          {
+            "id": "next_date",
+            "type": "step",
+            "stepName": "core.date.get_date",
+            "stepVersion": "1.0.0",
+            "label": "Work out a month from today",
+            "description": "Their next day.",
+            "input": {
+              "amount": 1,
+              "unit": "months",
+              "timezone": "Europe/Oslo"
+            },
+            "next": "move"
+          },
+          {
+            "id": "move",
+            "type": "step",
+            "stepName": "core.record.update_record",
+            "stepVersion": "1.0.0",
+            "label": "Move their date a month on",
+            "description": "So next month's run finds them again.",
+            "input": {
+              "contacts": {
+                "recordId": "$.vars.contact.id",
+                "data": {
+                  "next_follow_up_date": "$.output.next_date.date"
+                }
+              }
+            },
+            "next": "item_done"
+          },
+          {
+            "id": "item_done",
+            "type": "end",
+            "label": "Next contact",
+            "description": "This contact is done."
+          }
+        ]
+      },
+      "next": "done"
+    },
+    {
+      "id": "done",
+      "type": "end",
+      "label": "Finish",
+      "description": "Done."
+    }
+  ]
+}

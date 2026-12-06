@@ -1,0 +1,54 @@
+{
+  "name": "ticket_solved_push",
+  "version": "1.0.0",
+  "displayName": "Ticket solved push",
+  "description": "When a support ticket moves to Completed, push the ticket's contact that it is solved.",
+  "trigger": {
+    "type": "event",
+    "scope": "workspace",
+    "entity": "record",
+    "actions": [
+      "updated"
+    ],
+    "tableApiNames": [
+      "support_tickets"
+    ],
+    "changedFields": [
+      "status"
+    ],
+    "transitions": [
+      {
+        "fieldId": "status",
+        "to": [
+          "completed"
+        ]
+      }
+    ]
+  },
+  "startAt": "push",
+  "nodes": [
+    {
+      "id": "push",
+      "type": "step",
+      "stepName": "core.message.send",
+      "stepVersion": "1.0.0",
+      "label": "Push that it's solved",
+      "description": "Tell the ticket's contact their request is solved.",
+      "input": {
+        "channel": "push",
+        "toRecordId": "$.input.entity.new.data.contacts",
+        "text": "Your request is solved. Thanks for your patience!",
+        "recordIds": [
+          "$.input.entity.id"
+        ]
+      },
+      "next": "done"
+    },
+    {
+      "id": "done",
+      "type": "end",
+      "label": "Finish",
+      "description": "Done once the push is sent, or skipped for someone without the app."
+    }
+  ]
+}

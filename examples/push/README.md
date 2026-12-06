@@ -80,7 +80,7 @@ The iOS simulator gets real pushes from Apple on a Mac with Apple silicon. The A
 
 ## Send pushes from SoftSync
 
-**Want it ready-made?** The [push cookbook](cookbook) has eight recipes (an order confirmed, a ticket solved, a reminder the evening before, a push right at the pickup time…). Each is one sentence to copy into Autopilot.
+**Want it ready-made?** The [push cookbook](cookbook) has eleven recipes (an order confirmed, a ticket solved, a welcome when a contact becomes active, a reminder the evening before, a push right at the pickup time, a monthly reminder on each person's own day…). Each comes as a workflow file you install with one command, and as one sentence to copy into Autopilot.
 
 ### By hand
 
