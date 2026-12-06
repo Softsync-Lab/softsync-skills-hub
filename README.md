@@ -8,7 +8,7 @@ This is the public home of SoftSync's agent skills and sample code. It has three
 
 - **The SoftSync connection** (an MCP server at `https://api.softsync.ai/mcp/softsync`). It gives the assistant the tools to read and change your SoftSync data.
 - **Skills** (`skills/`). Short guides that teach the assistant which tool to use, in what order, and when to ask you first.
-- **Examples** (`examples/`). Copy-paste sample code for putting your forms, booking page, help centre, web agent and blog on your own website.
+- **Examples** (`examples/`). Copy-paste sample code: your website from the CMS (`examples/cms/`) and push notifications to your own app (`examples/push/`).
 
 The connection and skills follow open standards ([Agent Skills](https://agentskills.io) and [Agent Plugins](https://agent-plugins.org)), so the skills work in every assistant below.
 
@@ -73,9 +73,14 @@ The assistant should look the company up, read the emails, show you a short summ
 
 The skills are generated from the same guidance SoftSync's own in-app assistant and MCP server use, so all three always teach the same, current way of working. Please don't edit them here — changes are overwritten on the next release.
 
-## Examples for your website
+## Examples
 
-The [`examples/`](examples) folder shows how to put a form, a booking page, your help centre and the web agent on your own website (one line of code, a frame, a link, a pop-up…), and how to run a blog from the CMS and an FAQ from your knowledge base so that search engines and AI assistants can read them.
+| Folder | What it shows |
+| --- | --- |
+| [`examples/cms/`](examples/cms) | Your website, run from the app: blog, FAQ, forms, booking, help centre and chat, in Next.js, Astro, React, Vue or plain HTML |
+| [`examples/push/`](examples/push) | Push notifications to your own iPhone, Android or web app, and the [push cookbook](examples/push/cookbook) of ready-made push automations |
+
+The [`examples/cms/`](examples/cms) folder shows how to put a form, a booking page, your help centre and the web agent on your own website (one line of code, a frame, a link, a pop-up…), and how to run a blog from the CMS and an FAQ from your knowledge base so that search engines and AI assistants can read them.
 
 ## Calling the REST API directly
 
