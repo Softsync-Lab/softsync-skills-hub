@@ -36,15 +36,15 @@ This folder is a complete, working example in four kinds of app, plus the small 
 
 ### 2. Connect your app in SoftSync
 
-*Settings → Integrations → Push notifications → Connect*. Give the app a name and add the keys you have:
+*Settings → Integrations → Push notifications → Connect*. The setup asks one thing at a time and only for the keys your app needs:
 
-| Field | From |
-| --- | --- |
-| Firebase key | The service account `.json` file, pasted whole |
-| Apple push key | The `.p8` file, pasted whole |
-| Key ID, Team ID | From the Apple key page |
-| Bundle ID | Your App ID, e.g. `com.yourcompany.app` |
-| Which builds | **Development** for apps you run from Xcode, **Production** for TestFlight and the App Store |
+1. **Your app**: give it a name and tick where people use it: Android phones, iPhone and iPad, web browsers.
+2. **Your iPhone app** (only if you ticked iPhone): send through Firebase, or straight from Apple.
+3. **Firebase key** (Android, or iPhone through Firebase): the service account `.json` file, pasted whole.
+4. **Apple push key** (iPhone straight from Apple): the `.p8` file pasted whole, its Key ID and Team ID from the Apple key page, your Bundle ID (e.g. `com.yourcompany.app`), and which builds: **Development** for apps you run from Xcode, **Production** for TestFlight and the App Store.
+5. **Web push keys** (only if you ticked web browsers).
+
+So an Android-only app adds just the Firebase key, and an iPhone-only app adds either the Firebase key or the Apple key, never both. These examples use Firebase on Android and Apple straight on iPhone.
 
 SoftSync checks the keys with Apple and Google before it saves them. The keys are stored as secrets and are never shown again.
 
